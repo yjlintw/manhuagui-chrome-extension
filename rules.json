@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "Referer",
+          "operation": "set",
+          "value": "https://www.manhuagui.com/"
+        }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||cf.mhgui.com/",
+      "resourceTypes": ["image", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "Referer",
+          "operation": "set",
+          "value": "https://www.manhuagui.com/"
+        }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||i.hamreus.com/",
+      "resourceTypes": ["image", "xmlhttprequest"]
+    }
+  }
+]

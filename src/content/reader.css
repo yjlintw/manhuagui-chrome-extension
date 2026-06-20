@@ -1,0 +1,769 @@
+/**
+ * reader.css — 漫畫櫃助手 Reader Page Styles
+ *
+ * Applied on manga reader pages: /comic/XXXXX/YYYYY.html
+ * Supports both mobile (m.manhuagui.com) and desktop (www.manhuagui.com)
+ * Dark theme with glassmorphism, smooth transitions, and premium UI elements.
+ */
+
+/* ═══════════════════════════════════════════════════════════════════
+   1. Full-viewport body — black background, no scrollbars
+   ═══════════════════════════════════════════════════════════════════ */
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #000 !important;
+  overflow: hidden !important;
+  width: 100vw !important;
+  height: 100vh !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   2. Manga container — fullscreen flex centering
+   Supports: .manga-box (mobile), #manga (mobile), #mangaBox (desktop)
+   ═══════════════════════════════════════════════════════════════════ */
+.manga-box,
+#manga,
+#mangaBox {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  background: #000 !important;
+  z-index: 1000 !important;
+}
+
+/* Desktop: force mangaBox parent layout */
+#mangaBox > * {
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   3. Manga images — constrained to viewport, centered
+   ═══════════════════════════════════════════════════════════════════ */
+.manga-box img,
+#manga img,
+#mangaBox img,
+#mangaFile {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  max-height: 100vh !important;
+  max-width: 100vw !important;
+  object-fit: contain !important;
+  display: block !important;
+  margin: 0 auto !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   4. Panel overlay tap zones — left/right halves for prev/next
+   ═══════════════════════════════════════════════════════════════════ */
+.manga-panel-prev,
+#prev {
+  position: fixed !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 50% !important;
+  height: 100vh !important;
+  z-index: 15000 !important;
+  cursor: pointer !important;
+  background: transparent !important;
+}
+
+.manga-panel-next,
+#next {
+  position: fixed !important;
+  right: 0 !important;
+  top: 0 !important;
+  width: 50% !important;
+  height: 100vh !important;
+  z-index: 15000 !important;
+  cursor: pointer !important;
+  background: transparent !important;
+}
+
+/* Desktop: override the native prev/next button styles */
+#prev.btn-red,
+#next.btn-red {
+  position: fixed !important;
+  opacity: 0 !important;
+  width: 50% !important;
+  height: 100vh !important;
+  font-size: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   5. Loading spinner — centered overlay with spinning ring
+   ═══════════════════════════════════════════════════════════════════ */
+#mhg1p-loading-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: rgba(0, 0, 0, 0.85) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 99999 !important;
+  transition: opacity 0.25s ease !important;
+}
+
+#mhg1p-loading-overlay.mhg-hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Spinning ring */
+#mhg1p-loading-overlay .mhg-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(255, 255, 255, 0.15);
+  border-top-color: #a78bfa;
+  border-radius: 50%;
+  animation: mhg-spin 0.8s linear infinite;
+}
+
+@keyframes mhg-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Animated dots text */
+#mhg1p-loading-overlay .mhg-loading-text {
+  margin-top: 16px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+#mhg1p-loading-overlay .mhg-loading-text::after {
+  content: '';
+  animation: mhg-dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes mhg-dots {
+  0%   { content: ''; }
+  25%  { content: '.'; }
+  50%  { content: '..'; }
+  75%  { content: '...'; }
+  100% { content: ''; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   6. Hide ALL native chrome — permanently removed from view
+   Covers both mobile and desktop site elements.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* --- Mobile chrome --- */
+header,
+nav.main-nav,
+.main-bar,
+div.main-bar,
+body > .main-bar,
+footer,
+.action-list,
+#action,
+#mangaTitle,
+.manga-title,
+h1.manga-title,
+.manga-page,
+.bar-manga-title,
+.logo-title,
+.read-top-bar,
+.read-bottom-bar,
+/* --- Desktop chrome --- */
+.header,
+.header-inner,
+.topper,
+.nav-bar,
+.w980.title,
+.w980.tc,
+.main-btn,
+.sub-btn,
+.w980.clearfix,
+.w998,
+.footer,
+.gg_728,
+.gg_950,
+.jghf,
+.pager,
+#pagination,
+#tbBox > .img-loading,
+/* --- Ads & misc --- */
+.sitemaji_banner,
+.sitemaji_banner_1,
+center,
+.adsbyexoclick,
+#imgPreLoad,
+.ra-4x1 {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Desktop: hide chapter list/tools panel that sits between manga and footer */
+.w980.tc:not(.title),
+.w980.clearfix.sub-btn {
+  display: none !important;
+}
+/* Force body/html to be black fullscreen with no scroll */
+html,
+body {
+  background: #000 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  width: 100vw !important;
+  height: 100vh !important;
+}
+
+/* Desktop: force the main reading table to fill viewport */
+table.tbCenter {
+  background: transparent !important;
+  border: none !important;
+}
+
+table.tbCenter td#tbBox {
+  padding: 0 !important;
+  border: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   7. Hover zone triggers — invisible zones at top/bottom of screen
+   ═══════════════════════════════════════════════════════════════════ */
+.mhg1p-hover-zone {
+  position: fixed !important;
+  left: 0 !important;
+  width: 100% !important;
+  z-index: 19999 !important;
+  pointer-events: auto !important;
+  background: transparent !important;
+}
+
+.mhg1p-hover-zone--top {
+  top: 0 !important;
+  height: 60px !important;
+}
+
+.mhg1p-hover-zone--bottom {
+  bottom: 0 !important;
+  height: 60px !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   8. Custom Chrome UI — Unified top & bottom bars
+   Glassmorphism design, identical on mobile & desktop.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* --- Shared bar base --- */
+#mhg-top-bar,
+#mhg-bottom-bar {
+  position: fixed !important;
+  left: 0 !important;
+  width: 100% !important;
+  z-index: 25000 !important;
+  background: rgba(10, 10, 20, 0.82) !important;
+  backdrop-filter: blur(20px) saturate(1.4) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.4) !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  box-sizing: border-box !important;
+  pointer-events: auto !important;
+
+  /* Hidden by default */
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.28s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* --- Top bar --- */
+#mhg-top-bar {
+  top: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 20px !important;
+  height: 48px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  transform: translateY(-8px) !important;
+}
+
+/* --- Bottom bar --- */
+#mhg-bottom-bar {
+  bottom: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 16px !important;
+  height: 52px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  transform: translateY(8px) !important;
+  gap: 8px !important;
+}
+
+/* --- Shown state --- */
+#mhg-top-bar.mhg-bar-visible,
+#mhg-bottom-bar.mhg-bar-visible {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
+}
+
+/* --- Top bar: title area --- */
+#mhg-top-bar .mhg-bar-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+#mhg-top-bar .mhg-bar-title .mhg-manga-name {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 50vw;
+}
+
+#mhg-top-bar .mhg-bar-title .mhg-chapter-name {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#mhg-top-bar .mhg-bar-title .mhg-sep {
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* --- Top bar: page counter badge --- */
+#mhg-top-bar .mhg-page-badge {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+#mhg-top-bar .mhg-page-badge .mhg-page-current {
+  color: #a78bfa;
+  font-weight: 700;
+}
+
+/* --- Bottom bar: section groups --- */
+#mhg-bottom-bar .mhg-bar-left,
+#mhg-bottom-bar .mhg-bar-center,
+#mhg-bottom-bar .mhg-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#mhg-bottom-bar .mhg-bar-left {
+  flex-shrink: 0;
+}
+
+#mhg-bottom-bar .mhg-bar-center {
+  flex: 1;
+  justify-content: center;
+}
+
+#mhg-bottom-bar .mhg-bar-right {
+  flex-shrink: 0;
+}
+
+/* --- Chapter nav buttons --- */
+.mhg-chapter-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 6px 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  font-family: inherit !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  user-select: none !important;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease !important;
+}
+
+.mhg-chapter-btn:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: #fff !important;
+}
+
+.mhg-chapter-btn:active {
+  background: rgba(255, 255, 255, 0.06) !important;
+  transform: scale(0.97) !important;
+}
+
+.mhg-chapter-btn:disabled {
+  opacity: 0.3 !important;
+  cursor: default !important;
+}
+
+.mhg-chapter-btn .mhg-btn-icon {
+  font-size: 11px;
+}
+
+/* --- Page jump input --- */
+.mhg-page-jump-wrap {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  font-size: 14px !important;
+  color: rgba(255, 255, 255, 0.6) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.mhg-page-jump-input {
+  width: 42px !important;
+  padding: 4px 6px !important;
+  border: 1px solid rgba(167, 139, 250, 0.3) !important;
+  border-radius: 6px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #a78bfa !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  font-family: inherit !important;
+  font-variant-numeric: tabular-nums !important;
+  text-align: center !important;
+  outline: none !important;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease !important;
+  -moz-appearance: textfield !important;
+}
+
+/* Hide number input spinners */
+.mhg-page-jump-input::-webkit-outer-spin-button,
+.mhg-page-jump-input::-webkit-inner-spin-button {
+  -webkit-appearance: none !important;
+  margin: 0 !important;
+}
+
+.mhg-page-jump-input:focus {
+  border-color: rgba(167, 139, 250, 0.7) !important;
+  background: rgba(167, 139, 250, 0.08) !important;
+  box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.15) !important;
+}
+
+.mhg-page-jump-total {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* --- Fit mode toggle button --- */
+.mhg-icon-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 36px !important;
+  height: 36px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  font-size: 16px !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease !important;
+}
+
+.mhg-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: #fff !important;
+}
+
+.mhg-icon-btn:active {
+  background: rgba(255, 255, 255, 0.06) !important;
+  transform: scale(0.95) !important;
+}
+
+/* Fit mode label tooltip */
+.mhg-icon-btn[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) scale(0.9);
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(10, 10, 20, 0.92);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.mhg-icon-btn[data-tooltip]:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+/* --- Subscribe button (inline in bottom bar) --- */
+#mhg-subscribe-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 6px 16px !important;
+  border: none !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #6366f1, #a855f7) !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  font-family: inherit !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  user-select: none !important;
+  box-shadow: 0 2px 12px rgba(99, 102, 241, 0.3) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+#mhg-subscribe-btn:hover {
+  transform: translateY(-1px) scale(1.03) !important;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.5) !important;
+}
+
+#mhg-subscribe-btn:active {
+  transform: translateY(0) scale(0.97) !important;
+}
+
+/* Subscribed variant — green gradient */
+#mhg-subscribe-btn.subscribed {
+  background: linear-gradient(135deg, #22c55e, #16a34a) !important;
+  box-shadow: 0 2px 12px rgba(34, 197, 94, 0.3) !important;
+}
+
+#mhg-subscribe-btn.subscribed:hover {
+  box-shadow: 0 4px 20px rgba(34, 197, 94, 0.5) !important;
+}
+
+/* --- Responsive: narrow screens --- */
+@media (max-width: 600px) {
+  #mhg-top-bar {
+    padding: 0 12px !important;
+    height: 44px !important;
+  }
+
+  #mhg-top-bar .mhg-bar-title .mhg-manga-name {
+    font-size: 13px;
+    max-width: 40vw;
+  }
+
+  #mhg-top-bar .mhg-bar-title .mhg-chapter-name {
+    font-size: 12px;
+  }
+
+  #mhg-bottom-bar {
+    padding: 0 10px !important;
+    height: 48px !important;
+    gap: 4px !important;
+  }
+
+  .mhg-chapter-btn {
+    padding: 5px 10px !important;
+    font-size: 12px !important;
+  }
+
+  .mhg-chapter-btn .mhg-btn-label {
+    display: none;
+  }
+
+  #mhg-subscribe-btn {
+    padding: 5px 12px !important;
+    font-size: 12px !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   9. Chapter picker overlay — slide-up panel from bottom
+   ═══════════════════════════════════════════════════════════════════ */
+#mhg-chapter-picker {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  max-height: 60vh !important;
+  z-index: 31000 !important;
+  background: rgba(15, 15, 25, 0.92) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 16px 16px 0 0 !important;
+  transform: translateY(100%) !important;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+#mhg-chapter-picker.mhg-visible {
+  transform: translateY(0) !important;
+}
+
+/* Picker header */
+#mhg-chapter-picker .mhg-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+#mhg-chapter-picker .mhg-picker-title {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+#mhg-chapter-picker .mhg-picker-close {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+#mhg-chapter-picker .mhg-picker-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+/* Scrollable chapter list */
+#mhg-chapter-picker .mhg-picker-list {
+  overflow-y: auto;
+  flex: 1;
+  padding: 8px 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+#mhg-chapter-picker .mhg-picker-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+#mhg-chapter-picker .mhg-picker-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#mhg-chapter-picker .mhg-picker-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+#mhg-chapter-picker .mhg-picker-item {
+  display: block;
+  padding: 12px 20px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+  cursor: pointer;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+#mhg-chapter-picker .mhg-picker-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+#mhg-chapter-picker .mhg-picker-item.active {
+  color: #a78bfa;
+  background: rgba(167, 139, 250, 0.08);
+  font-weight: 600;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   10. Progress indicator — thin bar at top of viewport
+   ═══════════════════════════════════════════════════════════════════ */
+#mhg-progress-bar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  height: 3px !important;
+  min-width: 0 !important;
+  z-index: 30000 !important;
+  background: linear-gradient(90deg, #6366f1, #a855f7, #ec4899) !important;
+  border-radius: 0 2px 2px 0 !important;
+  transition: width 0.3s ease !important;
+  pointer-events: none !important;
+  box-shadow: 0 0 8px rgba(99, 102, 241, 0.5) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   11. Fit mode classes — applied to manga container
+   ═══════════════════════════════════════════════════════════════════ */
+.mhg-fit-width img,
+.mhg-fit-width #mangaFile {
+  max-width: none !important;
+  width: 100vw !important;
+  max-height: none !important;
+  height: auto !important;
+  object-fit: fill !important;
+}
+
+.mhg-fit-height img,
+.mhg-fit-height #mangaFile {
+  max-height: none !important;
+  height: 100vh !important;
+  max-width: none !important;
+  width: auto !important;
+  object-fit: fill !important;
+}
+
+.mhg-fit-original img,
+.mhg-fit-original #mangaFile {
+  max-height: none !important;
+  max-width: none !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: none !important;
+}

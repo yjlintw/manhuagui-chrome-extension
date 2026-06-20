@@ -1,0 +1,103 @@
+{
+  "manifest_version": 3,
+  "name": "漫畫櫃助手 Manhuagui Helper",
+  "version": "1.0.0",
+  "description": "漫畫櫃增強閱讀器：訂閱管理、閱讀進度追蹤、新章節通知",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "*://m.manhuagui.com/*",
+    "*://www.manhuagui.com/*",
+    "*://tw.manhuagui.com/*",
+    "*://cf.mhgui.com/*",
+    "*://i.hamreus.com/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "mhg_referer_rules",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "漫畫櫃助手",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://m.manhuagui.com/comic/*/*",
+        "*://www.manhuagui.com/comic/*/*",
+        "*://tw.manhuagui.com/comic/*/*"
+      ],
+      "include_globs": [
+        "*://m.manhuagui.com/comic/*/*.html",
+        "*://m.manhuagui.com/comic/*/*.html#*",
+        "*://www.manhuagui.com/comic/*/*.html",
+        "*://www.manhuagui.com/comic/*/*.html#*",
+        "*://tw.manhuagui.com/comic/*/*.html",
+        "*://tw.manhuagui.com/comic/*/*.html#*"
+      ],
+      "js": [
+        "src/utils/storage.js",
+        "src/content/reader.js"
+      ],
+      "css": [
+        "src/content/reader.css"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "*://m.manhuagui.com/comic/*",
+        "*://www.manhuagui.com/comic/*",
+        "*://tw.manhuagui.com/comic/*"
+      ],
+      "exclude_globs": [
+        "*://m.manhuagui.com/comic/*/*.html",
+        "*://m.manhuagui.com/comic/*/*.html#*",
+        "*://www.manhuagui.com/comic/*/*.html",
+        "*://www.manhuagui.com/comic/*/*.html#*",
+        "*://tw.manhuagui.com/comic/*/*.html",
+        "*://tw.manhuagui.com/comic/*/*.html#*"
+      ],
+      "js": [
+        "src/utils/lz-string.min.js",
+        "src/utils/storage.js",
+        "src/content/detail.js"
+      ],
+      "css": [
+        "src/content/detail.css"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/content/injected.js"],
+      "matches": [
+        "*://m.manhuagui.com/*",
+        "*://www.manhuagui.com/*",
+        "*://tw.manhuagui.com/*"
+      ]
+    }
+  ]
+}
